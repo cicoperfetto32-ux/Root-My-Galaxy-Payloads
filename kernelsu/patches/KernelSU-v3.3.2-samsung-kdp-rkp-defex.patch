@@ -495,7 +495,7 @@ index 7c4daa98..567df559 100644
 
  #if NEED_OWN_STACKPROTECTOR
 diff --git a/kernel/feature/selinux_hide.c b/kernel/feature/selinux_hide.c
-index 9d4dd6ff..7aff0b41 100644
+index 9d4dd6ff..f25c5a0b 100644
 --- a/kernel/feature/selinux_hide.c
 +++ b/kernel/feature/selinux_hide.c
 @@ -21,6 +21,8 @@
@@ -860,7 +860,7 @@ index 9d4dd6ff..7aff0b41 100644
      if (ret) {
          pr_err("selinux_hide: init: selinux_inode_setxattr_hook err: %d\n", ret);
          goto unhook;
-@@ -605,15 +877,25 @@ static int ksu_selinux_hide_enable()
+@@ -605,15 +877,24 @@ static int ksu_selinux_hide_enable()
      return 0;
 
  unhook:
@@ -884,12 +884,11 @@ index 9d4dd6ff..7aff0b41 100644
 +    if (sel_hide_context_write_kprobe.addr) {
 +        unregister_kprobe(&sel_hide_context_write_kprobe);
 +        sel_hide_context_write_kprobe.addr = NULL;
-+        orig_context_write = NULL;
 +    } else if (orig_context_write) {
          ret =
              ksu_patch_text(context_write, &orig_context_write, sizeof(orig_context_write), KSU_PATCH_TEXT_FLUSH_DCACHE);
          orig_context_write = NULL;
-@@ -621,14 +903,22 @@ static void ksu_selinux_hide_unhook()
+@@ -621,14 +902,20 @@ static void ksu_selinux_hide_unhook()
              pr_err("selinux_hide: exit: patch_text context_write err: %d\n", ret);
          }
      }
@@ -897,7 +896,6 @@ index 9d4dd6ff..7aff0b41 100644
 +    if (sel_hide_access_write_kprobe.addr) {
 +        unregister_kprobe(&sel_hide_access_write_kprobe);
 +        sel_hide_access_write_kprobe.addr = NULL;
-+        orig_access_write = NULL;
 +    } else if (orig_access_write) {
          ret = ksu_patch_text(access_write, &orig_access_write, sizeof(orig_access_write), KSU_PATCH_TEXT_FLUSH_DCACHE);
          orig_access_write = NULL;
@@ -909,12 +907,11 @@ index 9d4dd6ff..7aff0b41 100644
 +    if (sel_hide_status_open_kprobe.addr) {
 +        unregister_kprobe(&sel_hide_status_open_kprobe);
 +        sel_hide_status_open_kprobe.addr = NULL;
-+        orig_sel_open_handle_status = NULL;
 +    } else if (sel_open_handle_status_slot && orig_sel_open_handle_status) {
          ret = ksu_patch_text(sel_open_handle_status_slot, &orig_sel_open_handle_status,
                               sizeof(orig_sel_open_handle_status), KSU_PATCH_TEXT_FLUSH_DCACHE);
          orig_sel_open_handle_status = NULL;
-@@ -636,7 +926,14 @@ static void ksu_selinux_hide_unhook()
+@@ -636,7 +923,12 @@ static void ksu_selinux_hide_unhook()
              pr_err("selinux_hide: exit: patch_text sel_open_handle_status err: %d\n", ret);
          }
      }
@@ -922,15 +919,13 @@ index 9d4dd6ff..7aff0b41 100644
 +    if (sel_hide_setprocattr_kprobe.addr) {
 +        unregister_kprobe(&sel_hide_setprocattr_kprobe);
 +        sel_hide_setprocattr_kprobe.addr = NULL;
-+        orig_selinux_setprocattr = NULL;
-+        selinux_setprocattr_hook.original = NULL;
 +    } else {
 +        ksu_lsm_unhook(&selinux_setprocattr_hook);
 +    }
  }
 
  static void ksu_selinux_hide_disable()
-@@ -657,7 +954,6 @@ static int selinux_hide_feature_set(u64 value)
+@@ -657,7 +949,6 @@ static int selinux_hide_feature_set(u64 value)
      int ret = 0;
      pr_info("selinux_hide: set to %d\n", enable);
      mutex_lock(&selinux_hide_mutex);
@@ -938,7 +933,7 @@ index 9d4dd6ff..7aff0b41 100644
      if (enable) {
          if (!ksu_selinux_hide_running) {
              ret = ksu_selinux_hide_enable();
-@@ -671,6 +967,10 @@ static int selinux_hide_feature_set(u64 value)
+@@ -671,6 +962,10 @@ static int selinux_hide_feature_set(u64 value)
              ksu_selinux_hide_running = false;
          }
      }
@@ -949,7 +944,7 @@ index 9d4dd6ff..7aff0b41 100644
      mutex_unlock(&selinux_hide_mutex);
      return ret;
  }
-@@ -701,26 +1001,32 @@ void ksu_selinux_hide_handle_post_fs_data()
+@@ -701,26 +996,32 @@ void ksu_selinux_hide_handle_post_fs_data()
      }
  }
 
@@ -988,7 +983,7 @@ index 9d4dd6ff..7aff0b41 100644
  }
 
  void __init ksu_selinux_hide_init()
-@@ -733,7 +1039,9 @@ void __init ksu_selinux_hide_init()
+@@ -733,7 +1034,9 @@ void __init ksu_selinux_hide_init()
      } else {
          static_key_enable(&fake_status_initialize_key.key);
      }
@@ -999,6 +994,15 @@ index 9d4dd6ff..7aff0b41 100644
  }
 
  void __exit ksu_selinux_hide_exit()
+@@ -743,6 +1046,8 @@ void __exit ksu_selinux_hide_exit()
+         ksu_selinux_hide_disable();
+         ksu_selinux_hide_running = false;
+     }
++    ksu_selinux_hide_unhook();
++    ksu_selinux_hide_enabled = false;
+     mutex_unlock(&selinux_hide_mutex);
+     ksu_unregister_feature_handler(KSU_FEATURE_SELINUX_HIDE);
+     mutex_lock(&selinux_state.status_lock);
 diff --git a/kernel/feature/sucompat.c b/kernel/feature/sucompat.c
 index 003f86b6..f0acd500 100644
 --- a/kernel/feature/sucompat.c
@@ -1646,7 +1650,7 @@ index fda8ccb8..21f1f27a 100644
      Ok(())
  }
 diff --git a/userspace/ksud/src/utils.rs b/userspace/ksud/src/utils.rs
-index 39a1800f..a3ea942d 100644
+index 39a1800f..77cd5463 100644
 --- a/userspace/ksud/src/utils.rs
 +++ b/userspace/ksud/src/utils.rs
 @@ -1,6 +1,7 @@
@@ -1658,7 +1662,7 @@ index 39a1800f..a3ea942d 100644
  use rustix::stdio::{dup2_stderr, dup2_stdin, dup2_stdout};
  use std::{
      ffi::{CStr, CString, c_char, c_void},
-@@ -230,15 +231,54 @@ fn link_ksud_to_bin() -> Result<()> {
+@@ -230,15 +231,66 @@ fn link_ksud_to_bin() -> Result<()> {
      Ok(())
  }
 
@@ -1687,10 +1691,22 @@ index 39a1800f..a3ea942d 100644
 +
 +    let daemon = std::fs::read(&current_exe)
 +        .with_context(|| format!("Failed to read {}", current_exe.display()))?;
-+    std::fs::write(defs::DAEMON_PATH, daemon)
-+        .with_context(|| format!("Failed to write {}", defs::DAEMON_PATH))?;
++    let mut staged = tempfile::NamedTempFile::new_in(defs::ADB_DIR)
++        .with_context(|| format!("Failed to create temporary daemon in {}", defs::ADB_DIR))?;
++    staged
++        .write_all(&daemon)
++        .with_context(|| format!("Failed to write temporary daemon for {}", defs::DAEMON_PATH))?;
 +    #[cfg(unix)]
-+    set_permissions(defs::DAEMON_PATH, Permissions::from_mode(0o755))?;
++    staged
++        .as_file()
++        .set_permissions(Permissions::from_mode(0o755))
++        .with_context(|| format!("Failed to set permissions on temporary daemon for {}", defs::DAEMON_PATH))?;
++    chown(staged.path(), Some(Uid::ROOT), Some(Gid::ROOT))
++        .with_context(|| format!("Failed to set ownership on temporary daemon for {}", defs::DAEMON_PATH))?;
++    staged
++        .persist(defs::DAEMON_PATH)
++        .map_err(|error| error.error)
++        .with_context(|| format!("Failed to atomically replace {}", defs::DAEMON_PATH))?;
 +
 +    Ok(())
 +}
@@ -1721,7 +1737,7 @@ index 39a1800f..a3ea942d 100644
      restorecon::lsetfilecon(defs::DAEMON_PATH, restorecon::KSU_CON)?;
      // install binary assets
      assets::ensure_binaries(false).with_context(|| "Failed to extract assets")?;
-@@ -276,6 +316,12 @@ pub fn install(libadbroot: Option<PathBuf>, data_path: Option<PathBuf>) -> Resul
+@@ -276,6 +328,12 @@ pub fn install(libadbroot: Option<PathBuf>, data_path: Option<PathBuf>) -> Resul
      Ok(())
  }
 
@@ -1734,7 +1750,7 @@ index 39a1800f..a3ea942d 100644
  pub fn uninstall(package_name: &str) -> Result<()> {
      if Path::new(defs::MODULE_DIR).exists() {
          println!("- Uninstall modules..");
-@@ -321,10 +367,6 @@ pub fn daemonize_with<F: FnOnce() -> Result<()>>(use_init_pgrp: bool, configure:
+@@ -321,10 +379,6 @@ pub fn daemonize_with<F: FnOnce() -> Result<()>>(use_init_pgrp: bool, configure:
      Ok(())
  }
 
