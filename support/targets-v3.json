@@ -1013,7 +1013,7 @@
         "sha256": "2d5ba27a61c52723147e3a4b4280a3d81b36cdefaf8394c14b59957d83830b63"
       },
       "kernelsu": {
-        "url": "https://raw.githubusercontent.com/cicoperfetto32-ux/Root-My-Galaxy-Payloads/copilot/address-selinux-hide-review/kernelsu/ksud-pa3q-S938U1UEUDDZJB-kdp",
+        "url": "https://raw.githubusercontent.com/cicoperfetto32-ux/Root-My-Galaxy-Payloads/main/kernelsu/ksud-pa3q-S938U1UEUDDZJB-kdp",
         "size": 3974296,
         "sha256": "93fe19508ee54ad7abafed6000f8786f3be83fec6417f9b368dc595f110ef8e5",
         "version": "3.3.2"
@@ -1066,7 +1066,7 @@
         "sha256": "3334f04fcf4537c86e9bc9bc298d5797699f8b78f41853ee96c0eb562789025f"
       },
       "kernelsu": {
-        "url": "https://raw.githubusercontent.com/cicoperfetto32-ux/Root-My-Galaxy-Payloads/copilot/address-selinux-hide-review/kernelsu/ksud-pa3q-S938U1UESEDZK6-kdp",
+        "url": "https://raw.githubusercontent.com/cicoperfetto32-ux/Root-My-Galaxy-Payloads/main/kernelsu/ksud-pa3q-S938U1UESEDZK6-kdp",
         "size": 3974296,
         "sha256": "5fbbeef0f6dcc84c7889fef4ccf7ea41f217f078d2ee0bd3f3da6ad5406c1f0d",
         "version": "3.3.2"
@@ -1119,7 +1119,7 @@
         "sha256": "9cd1958da90053d5a7acc7f305ddaff49494611d0b020900ee12477537f674e5"
       },
       "kernelsu": {
-        "url": "https://raw.githubusercontent.com/cicoperfetto32-ux/Root-My-Galaxy-Payloads/copilot/address-selinux-hide-review/kernelsu/ksud-pa2q-S936BXXSEDZL1-kdp",
+        "url": "https://raw.githubusercontent.com/cicoperfetto32-ux/Root-My-Galaxy-Payloads/main/kernelsu/ksud-pa2q-S936BXXSEDZL1-kdp",
         "size": 3974296,
         "sha256": "df39f662ccf38b536c3570d3354ca0ef3a15dfbdcbb43a7c898b65b4920ac104",
         "version": "3.3.2"
@@ -1172,7 +1172,7 @@
         "sha256": "9cd1958da90053d5a7acc7f305ddaff49494611d0b020900ee12477537f674e5"
       },
       "kernelsu": {
-        "url": "https://raw.githubusercontent.com/cicoperfetto32-ux/Root-My-Galaxy-Payloads/copilot/address-selinux-hide-review/kernelsu/ksud-pa3q-S938BXXSEDZL1-kdp",
+        "url": "https://raw.githubusercontent.com/cicoperfetto32-ux/Root-My-Galaxy-Payloads/main/kernelsu/ksud-pa3q-S938BXXSEDZL1-kdp",
         "size": 3974296,
         "sha256": "a447dc7e24c1bec573db2774d6f9853ac27a10f16fa12f003cd3772f1ea040b4",
         "version": "3.3.2"
@@ -1225,7 +1225,7 @@
         "sha256": "9cd1958da90053d5a7acc7f305ddaff49494611d0b020900ee12477537f674e5"
       },
       "kernelsu": {
-        "url": "https://raw.githubusercontent.com/cicoperfetto32-ux/Root-My-Galaxy-Payloads/copilot/address-selinux-hide-review/kernelsu/ksud-pa3q-S9380ZHSFDZL1-kdp",
+        "url": "https://raw.githubusercontent.com/cicoperfetto32-ux/Root-My-Galaxy-Payloads/main/kernelsu/ksud-pa3q-S9380ZHSFDZL1-kdp",
         "size": 3974296,
         "sha256": "dc1b604f53d00b5ca43445149abebd3625a5c2aa37cca79868908b1b7a32a7dd",
         "version": "3.3.2"
@@ -1278,7 +1278,7 @@
         "sha256": "e14c3a9f0dd6fff21e8600aac1931d7a64fa0c68ad4c6f17068b7a0ff6847a75"
       },
       "kernelsu": {
-        "url": "https://raw.githubusercontent.com/cicoperfetto32-ux/Root-My-Galaxy-Payloads/copilot/address-selinux-hide-review/kernelsu/ksud-pa3q-S938U1UESEDZL3-kdp",
+        "url": "https://raw.githubusercontent.com/cicoperfetto32-ux/Root-My-Galaxy-Payloads/main/kernelsu/ksud-pa3q-S938U1UESEDZL3-kdp",
         "size": 3974296,
         "sha256": "fb1c405eaf069a379fba534968532b5885dc08deaa156613b01737c12e2303cb",
         "version": "3.3.2"
