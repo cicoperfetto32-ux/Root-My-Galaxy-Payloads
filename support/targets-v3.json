@@ -1203,7 +1203,7 @@
       "kernelVersions": ["6.6.127-android15-8-p51d15ae-abogkiS938BXXSEDZL1-4k"],
       "flavor": "resukisu",
       "exploit": {
-        "url": "https://raw.githubusercontent.com/rushiranpise/Root-My-Galaxy-Payloads/main/artifacts/pa3q-S938BXXSEDZL1/cve-2026-98260-app.so",
+        "url": "https://raw.githubusercontent.com/cicoperfetto32-ux/Root-My-Galaxy-Payloads/main/artifacts/pa3q-S938BXXSEDZL1/cve-2026-98260-app.so",
         "size": 4448408,
         "sha256": "9cd1958da90053d5a7acc7f305ddaff49494611d0b020900ee12477537f674e5"
       },
